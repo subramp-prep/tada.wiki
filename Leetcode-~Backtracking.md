@@ -413,3 +413,34 @@ private static void Perform(string input, int scanIndex, StringBuilder chosen, I
     }
 }
 ```
+
+## [022-Generate Parentheses](https://leetcode.com/problems/generate-parentheses/description/)
+
+**Example**
+```
+[
+  "((()))",
+  "(()())",
+  "(())()",
+  "()(())",
+  "()()()"
+]
+```
+
+```csharp
+public static void backtrack(HashSet<string> ans, string cur, int open, int close, int max)
+{
+    if (cur.Length == max * 2)
+    {
+        ans.Add(cur);
+    }
+    else
+    {
+        if (open < max)
+            backtrack(ans, cur + "(", open + 1, close, max);
+
+        if (close < open)
+            backtrack(ans, cur + ")", open, close + 1, max);
+    }
+}
+```
