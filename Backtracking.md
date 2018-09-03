@@ -1,4 +1,4 @@
-## [Subsets](https://leetcode.com/problems/subsets/)
+## [078- Subsets](https://leetcode.com/problems/subsets/)
 
 ```csharp
 public List<List<Integer>> subsets(int[] nums) 
@@ -20,7 +20,7 @@ private void backtrack(List<List<Integer>> list , List<Integer> tempList, int []
 }
 ```
 
-## [Subsets II (contains duplicates)](https://leetcode.com/problems/subsets-ii/)
+## [090-Subsets II (contains duplicates)](https://leetcode.com/problems/subsets-ii/)
 
 ```csharp
 public List<List<Integer>> subsetsWithDup(int[] nums) 
@@ -43,7 +43,7 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 } 
 ```
 
-## [Permutations](https://leetcode.com/problems/permutations/)
+## [046-Permutations](https://leetcode.com/problems/permutations/)
 
 ```csharp
 public List<List<Integer>> permute(int[] nums) 
@@ -69,7 +69,7 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 } 
 ```
 
-## [Permutations II (contains duplicates)](https://leetcode.com/problems/permutations-ii/)
+## [047-Permutations II (contains duplicates)](https://leetcode.com/problems/permutations-ii/)
 
 ```csharp
 public List<List<Integer>> permuteUnique(int[] nums) 
@@ -97,7 +97,7 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 }
 ```
 
-## [Combination Sum](https://leetcode.com/problems/combination-sum/)
+## [039-Combination Sum](https://leetcode.com/problems/combination-sum/)
 
 ```csharp
 public List<List<Integer>> combinationSum(int[] nums, int target) 
@@ -122,7 +122,7 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 }
 ```
 
-## [Combination Sum II (contains duplicate)](https://leetcode.com/problems/combination-sum-ii/)
+## [040-Combination Sum II (contains duplicate)](https://leetcode.com/problems/combination-sum-ii/)
 
 ```csharp
 public List<List<Integer>> combinationSum2(int[] nums, int target) 
@@ -149,7 +149,7 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 } 
 ```
 
-## [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/)
+## [131-Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/)
 
 ```csharp
 public List<List<String>> partition(String s) 
