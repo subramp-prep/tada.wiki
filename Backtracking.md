@@ -3,19 +3,24 @@
 ```csharp
 public List<List<Integer>> subsets(int[] nums) 
 {
-    List<List<Integer>> list = new ArrayList<>();
-    Arrays.sort(nums);
-    backtrack(list, new ArrayList<>(), nums, 0);
-    return list;
+    IList<IList<int>> output = new List<IList<int>>();
+
+    Array.Sort(nums);
+    List<int> chosen = new List<int>();
+    SubsetHelper(nums, chosen, output, 0);
+
+    return output;
 }
 
-private void backtrack(List<List<Integer>> list , List<Integer> tempList, int [] nums, int start)
+private static void SubsetHelper(int[] nums, List<int> chosen, IList<IList<int>> output, int start)
 {
-    list.add(new ArrayList<>(tempList));
-    for(int i = start; i < nums.length; i++){
-        tempList.add(nums[i]);
-        backtrack(list, tempList, nums, i + 1);
-        tempList.remove(tempList.size() - 1);
+    output.Add(new List<int>(chosen));
+
+    for (int i = start; i < nums.Length; i++)
+    {
+        chosen.Add(nums[i]);
+        SubsetHelper(nums, chosen, output, i + 1);
+        chosen.RemoveAt(chosen.Count - 1);
     }
 }
 ```
@@ -25,22 +30,30 @@ private void backtrack(List<List<Integer>> list , List<Integer> tempList, int []
 ```csharp
 public List<List<Integer>> subsetsWithDup(int[] nums) 
 {
-    List<List<Integer>> list = new ArrayList<>();
-    Arrays.sort(nums);
-    backtrack(list, new ArrayList<>(), nums, 0);
-    return list;
+    IList<IList<int>> output = new List<IList<int>>();
+    Array.Sort(nums);
+
+    SubsetHelper(nums, new List<int>(), output, 0);
+
+    return output;
 }
 
-private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] nums, int start)
+private static void SubsetHelper(int[] nums, IList<int> chosen, IList<IList<int>> output, int start)
 {
-    list.add(new ArrayList<>(tempList));
-    for(int i = start; i < nums.length; i++){
-        if(i > start && nums[i] == nums[i-1]) continue; // skip duplicates
-        tempList.add(nums[i]);
-        backtrack(list, tempList, nums, i + 1);
-        tempList.remove(tempList.size() - 1);
+    output.Add(new List<int>(chosen));
+
+    for (int i = start; i < nums.Length; i++)
+    {
+        if (i > start && nums[i] == nums[i-1])
+        {
+            continue;
+        }
+
+        chosen.Add(nums[i]);
+        SubsetHelper(nums, chosen, output, i + 1);
+        chosen.RemoveAt(chosen.Count - 1);
     }
-} 
+}
 ```
 
 ## [046-Permutations](https://leetcode.com/problems/permutations/)
@@ -48,25 +61,34 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 ```csharp
 public List<List<Integer>> permute(int[] nums) 
 {
-   List<List<Integer>> list = new ArrayList<>();
-   // Arrays.sort(nums); // not necessary
-   backtrack(list, new ArrayList<>(), nums);
-   return list;
+    IList<IList<int>> output = new List<IList<int>>();
+
+    List<int> chosen = new List<int>();
+    PermuteHelper(nums, chosen, output);
+    return output;
 }
 
-private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] nums)
+private static void PermuteHelper(int[] input, List<int> chosen, IList<IList<int>> output)
 {
-   if(tempList.size() == nums.length){
-      list.add(new ArrayList<>(tempList));
-   } else{
-      for(int i = 0; i < nums.length; i++){ 
-         if(tempList.contains(nums[i])) continue; // element already exists, skip
-         tempList.add(nums[i]);
-         backtrack(list, tempList, nums);
-         tempList.remove(tempList.size() - 1);
-      }
-   }
-} 
+    if (input.Length == chosen.Count)
+    {
+        output.Add(new List<int>(chosen));
+    }
+    else
+    {
+        for (int i = 0; i < input.Length; i++)
+        {
+            if (chosen.Contains(input[i]))
+            {
+                continue;
+            }
+
+            chosen.Add(input[i]);
+            PermuteHelper(input, chosen, output);
+            chosen.RemoveAt(chosen.Count - 1);
+        }
+    }
+}
 ```
 
 ## [047-Permutations II (contains duplicates)](https://leetcode.com/problems/permutations-ii/)
@@ -74,24 +96,38 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 ```csharp
 public List<List<Integer>> permuteUnique(int[] nums) 
 {
-    List<List<Integer>> list = new ArrayList<>();
-    Arrays.sort(nums);
-    backtrack(list, new ArrayList<>(), nums, new boolean[nums.length]);
-    return list;
+    IList<IList<int>> output = new List<IList<int>>();
+    Array.Sort(nums);
+
+    PermutationHelper(nums, new List<int>(), output, new bool[nums.Length]);
+
+    return output;
 }
 
-private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] nums, boolean [] used)
+private static void PermutationHelper(int[] nums, IList<int> chosen, 
+                                      IList<IList<int>> output,
+                                      bool[] used)
 {
-    if(tempList.size() == nums.length){
-        list.add(new ArrayList<>(tempList));
-    } else{
-        for(int i = 0; i < nums.length; i++){
-            if(used[i] || i > 0 && nums[i] == nums[i-1] && !used[i - 1]) continue;
-            used[i] = true; 
-            tempList.add(nums[i]);
-            backtrack(list, tempList, nums, used);
-            used[i] = false; 
-            tempList.remove(tempList.size() - 1);
+    if (chosen.Count == nums.Length)
+    {
+        output.Add(new List<int>(chosen));
+    }
+    else
+    {
+        for (int i = 0; i < nums.Length; i++)
+        {
+            if (used[i] || i > 0 && nums[i] == nums[i-1] && !used[i-1])
+            {
+                continue;
+            }
+
+            used[i] = true;
+            chosen.Add(nums[i]);
+
+            PermutationHelper(nums, chosen, output, used);
+
+            used[i] = false;
+            chosen.RemoveAt(chosen.Count - 1);
         }
     }
 }
@@ -102,21 +138,38 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 ```csharp
 public List<List<Integer>> combinationSum(int[] nums, int target) 
 {
-    List<List<Integer>> list = new ArrayList<>();
-    Arrays.sort(nums);
-    backtrack(list, new ArrayList<>(), nums, target, 0);
-    return list;
+    IList<IList<int>> output = new List<IList<int>>();
+
+    if (candidates.Length > 0 && target > 0)
+    {
+        //List<int> source = new List<int>(candidates);
+        Array.Sort(candidates);
+
+        CombinationSumHelperI(output, new List<int>(), candidates, target, 0);
+    }
+
+    return output;
 }
 
-private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] nums, int remain, int start)
+private static void CombinationSumHelperI(IList<IList<int>> output, 
+                                          IList<int> chosen, 
+                                          int[] nums, int remain, int start)
 {
-    if(remain < 0) return;
-    else if(remain == 0) list.add(new ArrayList<>(tempList));
-    else{ 
-        for(int i = start; i < nums.length; i++){
-            tempList.add(nums[i]);
-            backtrack(list, tempList, nums, remain - nums[i], i); // not i + 1 because we can reuse same elements
-            tempList.remove(tempList.size() - 1);
+    if (remain < 0)
+    {
+        return;
+    }
+    else if(remain == 0)
+    {
+        output.Add( new List<int>(chosen));
+    }
+    else
+    {
+        for (int i = start; i < nums.Length; i++)
+        {
+            chosen.Add(nums[i]);
+            CombinationSumHelperI(output, chosen, nums, remain - nums[i], i);
+            chosen.RemoveAt(chosen.Count - 1);
         }
     }
 }
@@ -154,30 +207,44 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 ```csharp
 public List<List<String>> partition(String s) 
 {
-   List<List<String>> list = new ArrayList<>();
-   backtrack(list, new ArrayList<>(), s, 0);
-   return list;
+    IList<IList<string>> output = new List<IList<string>>();
+
+    List<string> path = new List<string>();
+    dfs(0, s, path, output);
+
+    return output;
 }
 
-public void backtrack(List<List<String>> list, List<String> tempList, String s, int start)
+private static void dfs(int index, string s, List<string> path, IList<IList<string>> output)
 {
-   if(start == s.length())
-      list.add(new ArrayList<>(tempList));
-   else{
-      for(int i = start; i < s.length(); i++){
-         if(isPalindrome(s, start, i)){
-            tempList.add(s.substring(start, i + 1));
-            backtrack(list, tempList, s, i + 1);
-            tempList.remove(tempList.size() - 1);
-         }
-      }
-   }
+    if (index == s.Length)
+    {
+        output.Add(path.ToArray());
+    }
+    else
+    {
+        for (int i = index; i < s.Length; i++)
+        {
+            if (IsPalindrome(s, index, i))
+            {
+                path.Add(s.Substring(index, i - index + 1));
+                dfs(i+1, s, path, output);
+                path.RemoveAt(path.Count-1);
+            }
+        }
+    }
 }
 
-public boolean isPalindrome(String s, int low, int high)
+private static bool IsPalindrome(string s, int low, int high)
 {
-   while(low < high)
-      if(s.charAt(low++) != s.charAt(high--)) return false;
-   return true;
-} 
+    while (low < high)
+    {
+        if (s[low++] != s[high--])
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
 ```
