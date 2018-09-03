@@ -1,5 +1,20 @@
 ## [078- Subsets](https://leetcode.com/problems/subsets/)
 
+**Example**
+```
+Input: nums = [1,2,3]
+Output:
+[
+  [3],
+  [1],
+  [2],
+  [1,2,3],
+  [1,3],
+  [2,3],
+  [1,2],
+  []
+]
+```
 ```csharp
 public List<List<Integer>> subsets(int[] nums) 
 {
@@ -26,6 +41,20 @@ private static void SubsetHelper(int[] nums, List<int> chosen, IList<IList<int>>
 ```
 
 ## [090-Subsets II (contains duplicates)](https://leetcode.com/problems/subsets-ii/)
+
+**Example**
+```
+Input: [1,2,2]
+Output:
+[
+  [2],
+  [1],
+  [1,2,2],
+  [2,2],
+  [1,2],
+  []
+]
+```
 
 ```csharp
 public List<List<Integer>> subsetsWithDup(int[] nums) 
@@ -57,6 +86,21 @@ private static void SubsetHelper(int[] nums, IList<int> chosen, IList<IList<int>
 ```
 
 ## [046-Permutations](https://leetcode.com/problems/permutations/)
+
+**Example**
+
+```
+Input: [1,2,3]
+Output:
+[
+  [1,2,3],
+  [1,3,2],
+  [2,1,3],
+  [2,3,1],
+  [3,1,2],
+  [3,2,1]
+]
+```
 
 ```csharp
 public List<List<Integer>> permute(int[] nums) 
@@ -92,6 +136,17 @@ private static void PermuteHelper(int[] input, List<int> chosen, IList<IList<int
 ```
 
 ## [047-Permutations II (contains duplicates)](https://leetcode.com/problems/permutations-ii/)
+
+**Example**
+```
+Input: [1,1,2]
+Output:
+[
+  [1,1,2],
+  [1,2,1],
+  [2,1,1]
+]
+```
 
 ```csharp
 public List<List<Integer>> permuteUnique(int[] nums) 
@@ -135,6 +190,27 @@ private static void PermutationHelper(int[] nums, IList<int> chosen,
 
 ## [039-Combination Sum](https://leetcode.com/problems/combination-sum/)
 
+**Example 1:**
+```
+Input: candidates = [2,3,6,7], target = 7,
+A solution set is:
+[
+  [7],
+  [2,2,3]
+]
+```
+
+**Example 2:**
+```
+Input: candidates = [2,3,5], target = 8,
+A solution set is:
+[
+  [2,2,2,2],
+  [2,3,3],
+  [3,5]
+]
+```
+
 ```csharp
 public List<List<Integer>> combinationSum(int[] nums, int target) 
 {
@@ -177,6 +253,28 @@ private static void CombinationSumHelperI(IList<IList<int>> output,
 
 ## [040-Combination Sum II (contains duplicate)](https://leetcode.com/problems/combination-sum-ii/)
 
+**Example 1**
+```
+Input: candidates = [10,1,2,7,6,1,5], target = 8,
+A solution set is:
+[
+  [1, 7],
+  [1, 2, 5],
+  [2, 6],
+  [1, 1, 6]
+]
+```
+
+**Example 2**
+```
+Input: candidates = [2,5,2,1,2], target = 5,
+A solution set is:
+[
+  [1,2,2],
+  [5]
+]
+```
+
 ```csharp
 public List<List<Integer>> combinationSum2(int[] nums, int target) 
 {
@@ -204,6 +302,15 @@ private void backtrack(List<List<Integer>> list, List<Integer> tempList, int [] 
 
 ## [131-Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/)
 
+**Example**
+```
+Input: "aab"
+Output:
+[
+  ["aa","b"],
+  ["a","a","b"]
+]
+```
 ```csharp
 public List<List<String>> partition(String s) 
 {
