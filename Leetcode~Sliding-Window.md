@@ -1,9 +1,77 @@
+* [079-Minimum Window Substring](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/_edit#079-minimum-window-substring)
+* [003-Longest Substring Without Repeating Characters](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/_edit#003-longest-substring-without-repeating-characters)
+* [030-Substring with Concatenation of All Words](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/_edit#030-substring-with-concatenation-of-all-words)
+* [438-Find All Anagrams in a String](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/_edit#438-find-all-anagrams-in-a-string)
+
 ## [079-Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/description/)
 
 **Example:**
 ```
 Input: S = "ADOBECODEBANC", T = "ABC"
 Output: "BANC"
+```
+
+```csharp
+public static string MinWindow(string s, string t)
+{
+    if (t.Length > s.Length) 
+        return "";
+
+    Dictionary<char, int> map = new Dictionary<char, int>();
+
+    foreach (char c in t.ToCharArray())
+    {
+        if (map.GetValueOrDefault(c, 0) == 0)
+        {
+            map.Add(c, 1);
+        }
+        else
+        {
+            map[c] += 1;
+        }
+    }
+    int counter = map.Count;
+
+    int begin = 0, end = 0;
+    int head = 0;
+    int len = int.MaxValue;
+
+    while (end < s.Length)
+    {
+        char c = s[end];
+        if (map.ContainsKey(c))
+        {
+            map[c] -= 1;
+            if (map[c] == 0)
+            {
+                counter--;
+            }
+        }
+        end++;
+
+        while (counter == 0)
+        {
+            char tempc = s[begin];
+            if (map.ContainsKey(tempc))
+            {
+                map[tempc] += 1;
+                if (map[tempc] > 0)
+                {
+                    counter++;
+                }
+            }
+            if (end - begin < len)
+            {
+                len = end - begin;
+                head = begin;
+            }
+            begin++;
+        }
+
+    }
+    if (len == int.MaxValue) return "";
+    return s.Substring(head, len);
+}
 ```
 
 ## [003-Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/description/)
@@ -77,4 +145,64 @@ Explanation:
 The substring with start index = 0 is "ab", which is an anagram of "ab".
 The substring with start index = 1 is "ba", which is an anagram of "ab".
 The substring with start index = 2 is "ab", which is an anagram of "ab".
+```
+
+```csharp
+public static IList<int> FindAnagrams(string s, string p)
+{
+    IList<int> indices = new List<int>();
+
+    Dictionary<char, int> map = new Dictionary<char, int>();
+
+    foreach (char c in p.ToCharArray())
+    {
+        if (map.GetValueOrDefault(c, 0) == 0)
+        {
+            map.Add(c, 1);
+        }
+        else
+        {
+            map[c] += 1;
+        }
+    }
+    int counter = map.Count;
+
+    int begin = 0, end = 0;
+    while (end < s.Length)
+    {
+        char c = s[end];
+        if (map.ContainsKey(c))
+        {
+            map[c] -= 1;
+            if (map[c] == 0)
+            {
+                counter--;
+            }
+        }
+        end++;
+
+        while (counter == 0)
+        {
+            char tempc = s[begin];
+            if (map.ContainsKey(tempc))
+            {
+                map[tempc] += 1;
+                if (map[tempc] > 0)
+                {
+                    counter++;
+                }
+            }
+
+            //if (end - begin < len)
+            if(end - begin == p.Length)
+            {
+                indices.Add(begin);
+            }
+            begin++;
+        }
+
+    }
+
+    return indices;
+}
 ```
