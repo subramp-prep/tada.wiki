@@ -2,6 +2,8 @@
 * [003-Longest Substring Without Repeating Characters](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#003-longest-substring-without-repeating-characters)
 * [030-Substring with Concatenation of All Words](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#030-substring-with-concatenation-of-all-words)
 * [438-Find All Anagrams in a String](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#438-find-all-anagrams-in-a-string)
+* [567-Permutations in a String](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#438-find-all-anagrams-in-a-string)
+
 
 ## [079-Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/description/)
 
@@ -204,5 +206,78 @@ public static IList<int> FindAnagrams(string s, string p)
     }
 
     return indices;
+}
+```
+
+## [567-Permutations in String](https://leetcode.com/problems/permutation-in-string/description/)
+
+**Example 1:**
+```
+Input:s1 = "ab" s2 = "eidbaooo"
+Output:True
+Explanation: s2 contains one permutation of s1 ("ba").
+```
+
+**Example 2:**
+```
+Input:s1= "ab" s2 = "eidboaoo"
+Output: False
+```
+
+```csharp
+public static bool CheckInclusion(string s1, string s2)
+{
+    if (s1.Length > s2.Length)
+        return false;
+
+    Dictionary<char, int> map = new Dictionary<char, int>();
+    foreach (char c in s1.ToCharArray())
+    {
+        if (map.GetValueOrDefault(c, 0) == 0)
+        {
+            map.Add(c, 1);
+        }
+        else
+        {
+            map[c] += 1;
+        }
+    }
+    int counter = map.Count;
+    int begin = 0, end = 0;
+
+    while (end < s2.Length)
+    {
+        char c = s2[end];
+        if (map.ContainsKey(c))
+        {
+            map[c] -= 1;
+            if (map[c] == 0)
+            {
+                counter--;
+            }
+        }
+
+        end++;
+
+        while (counter == 0)
+        {
+            char tempc = s2[begin];
+            if (map.ContainsKey(tempc))
+            {
+                map[tempc] += 1;
+                if (map[tempc] > 0)
+                {
+                    counter++;
+                }
+            }
+            if (end - begin == s1.Length)
+            {
+                return true;
+            }
+            begin++;
+        }
+
+    }
+    return false;
 }
 ```
