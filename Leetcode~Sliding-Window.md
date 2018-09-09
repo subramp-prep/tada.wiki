@@ -2,7 +2,7 @@
 * [003-Longest Substring Without Repeating Characters](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#003-longest-substring-without-repeating-characters)
 * [030-Substring with Concatenation of All Words](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#030-substring-with-concatenation-of-all-words)
 * [438-Find All Anagrams in a String](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#438-find-all-anagrams-in-a-string)
-* [567-Permutations in a String](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window/#438-find-all-anagrams-in-a-string)
+* [567-Permutations in a String](https://github.com/subramp-prep/tada/wiki/Leetcode~Sliding-Window#567-permutations-in-string)
 
 
 ## [079-Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/description/)
