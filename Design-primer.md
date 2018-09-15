@@ -21,3 +21,11 @@ Some of the prime features of Apache ZooKeeper are:
 1. **Simple Architecture**: The architecture of ZooKeeper is quite simple as there is a shared hierarchical namespace which helps coordinating the processes.
 1. **Fast Processing**: ZooKeeper is especially fast in "read-dominant" workloads (i.e. workloads in which reads are much more common than writes).
 1. **Scalable**: The performance of ZooKeeper can be improved by adding nodes.
+
+# Kafka
+
+Apache Kafka is an open-source stream-processing software platform developed by the Apache Software Foundation, written in Scala and Java. The project aims to provide a 
+1. unified
+1. high-throughput
+1. low-latency platform 
+for handling real-time data feeds. Its storage layer is essentially a **massively scalable pub/sub message queue designed as a distributed transaction log**, making it highly valuable for enterprise infrastructures to process streaming data. Additionally, Kafka connects to external systems (for data import/export) via **Kafka Connect** and provides **Kafka Streams**, a Java stream processing library.
