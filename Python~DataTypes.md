@@ -1,3 +1,4 @@
-| Type | Import |
+| Type | Declare| 
 | ---- | ------ | 
-| heapq | Lib/heapq.py |
+| heap | heapq | 
+| queue | deque | 
