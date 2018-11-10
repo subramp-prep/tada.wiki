@@ -1,4 +1,7 @@
 | Type | Declare| 
 | ---- | ------ | 
 | heap | heapq | 
-| queue | deque | 
+| queue | deque() | 
+| list | [] |
+| set | sets() |
+| dictionary| {} |
