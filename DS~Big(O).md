@@ -1,7 +1,8 @@
 # Big O
 
-|        | Insert           | Find-Minimum  | Delete-Minimum  |
-| ------------- |:-------------:| :------------:|:----------------:|
+|        | Insert           | Find-Minimum  | Delete-Minimum  | Delete | Lookup |
+| ------------- |:-------------:| :------------:|:----------------:|:----------------:|:----------------:|
 | Unsorted Array| O(1) | O(1) | O(n) |
 | Sorted Array  | O(n) | O(1) | O(1) |
 | Balanced Tree | O(log n) | O(1) | O(log n) |
+|Heap | O(log(n)) |||O(log(n))| O(n)|
