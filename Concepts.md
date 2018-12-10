@@ -7,3 +7,7 @@ Give a text string and a pattern string, check if pattern exists in text or not
 * [Finite Automata](https://www.geeksforgeeks.org/pattern-searching-set-5-efficient-constructtion-of-finite-automata/)
 * [Suffix Tree](https://www.geeksforgeeks.org/suffix-tree-application-1-substring-check/)
 
+# AVL
+
+Self-balancing tree based on a **balancing factor (BF)**
+
