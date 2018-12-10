@@ -13,5 +13,4 @@ Self-balancing tree based on a **balancing factor (BF)**
 
 # Priority Queues
 
-## Applications
 * Dijkstra’s Algorithm
