@@ -11,3 +11,7 @@ Give a text string and a pattern string, check if pattern exists in text or not
 
 Self-balancing tree based on a **balancing factor (BF)**
 
+# Priority Queues
+
+## Applications
+* Dijkstra’s Algorithm
