@@ -6,3 +6,4 @@
 | Sorted Array  | O(n) | O(1) | O(1) |
 | Balanced Tree | O(log n) | O(1) | O(log n) |
 |Heap | O(log(n)) |||O(log(n))| O(n)|
+| AVL Tree| O(log n) |||O(log n)| O(log n) |
