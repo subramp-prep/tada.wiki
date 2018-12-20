@@ -7,3 +7,17 @@
 | Balanced Tree | O(log n) | O(1) | O(log n) |
 |Heap | O(log(n)) |||O(log(n))| O(n)|
 | AVL Tree| O(log n) |||O(log n)| O(log n) |
+
+
+# Heaps
+
+## Min Heap
+### Applications
+
+Priority Queue (PWQ)
+Variants of:
+* Min PQ
+* Max PQ
+
+## Max Heap
+### Applications
