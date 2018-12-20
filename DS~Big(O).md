@@ -17,7 +17,10 @@
 Priority Queue (PQ)
 Variants of:
 * Min PQ
-** Insert
+- Insert
+- Minimum
+_ Extract-min
+- Decrease-key
 
 * Max PQ
 
