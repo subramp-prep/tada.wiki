@@ -23,11 +23,15 @@ Variants of:
 _ Extract-min
 - Decrease-key
 
+Applications: Event-driven simulations
+
 #### Max PQ
 - Insert
 - Maximum
 - Extract-max
--Increase-key
+- Increase-key
+
+Applications: Schedule jobs on remote computers
 
 ## Max Heap
 ### Applications
