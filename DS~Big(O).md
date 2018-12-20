@@ -16,13 +16,18 @@
 
 Priority Queue (PQ)
 Variants of:
-* Min PQ
+
+#### Min PQ
 - Insert
 - Minimum
 _ Extract-min
 - Decrease-key
 
-* Max PQ
+#### Max PQ
+- Insert
+- Maximum
+- Extract-max
+-Increase-key
 
 ## Max Heap
 ### Applications
