@@ -14,9 +14,11 @@
 ## Min Heap
 ### Applications
 
-Priority Queue (PWQ)
+Priority Queue (PQ)
 Variants of:
 * Min PQ
+** Insert
+
 * Max PQ
 
 ## Max Heap
