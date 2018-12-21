@@ -35,3 +35,7 @@ Applications: Schedule jobs on remote computers
 
 ## Max Heap
 ### Applications
+
+# Concept
+
+**BSTs** operate on strings as indivisible objects; these structures are used in most implementations of STL's sets and maps. They always keep elements in a sorted order, so they can efficiently perform operations such as finding a predecessor or reporting elements in order. **Hashing** on the other hand, peeks inside the characters to compute a hash function, and then scatters keys across a big table. Hashtables are fast on average-case, but does not guarantee worst-case performance.
