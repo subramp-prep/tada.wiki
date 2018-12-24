@@ -11,6 +11,8 @@
 
 # Heaps
 
+**Heap is not a BST**
+
 ## Min Heap
 ### Applications
 
