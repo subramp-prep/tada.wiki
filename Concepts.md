@@ -14,3 +14,20 @@ Self-balancing tree based on a **balancing factor (BF)**
 # Priority Queues
 
 * Dijkstra’s Algorithm
+
+# Knapsacks problem
+
+The goal is pick the most important items summing to a certain value. It is meant to solve resolve allocation within financial constraints.
+**0/1 knapsack problem** is the most common formulation.
+
+## Applications
+
+* Does every item have same cost/value or the same size?
+Sort by cost and take the cheapest elements first.
+
+* Does each item have the same "price per pound"?
+Ignore the price and try to minimize the amount of empty space left in knapsack
+
+* Are all sizes relatively small integers?
+* Multiple knapsacks?
+Problem is similar to **bin-packing/cutting-stock** algorithm.
