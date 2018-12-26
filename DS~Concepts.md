@@ -13,7 +13,11 @@ Self-balancing tree based on a **balancing factor (BF)**
 
 # Priority Queues
 
-* Dijkstra’s Algorithm
+## Dijkstra’s Algorithm
+
+### Applications
+
+* Dining philosophers problem: resource contention, deadlock, semaphores
 
 # Knapsacks problem
 
@@ -31,3 +35,14 @@ Ignore the price and try to minimize the amount of empty space left in knapsack
 * Are all sizes relatively small integers?
 * Multiple knapsacks?
 Problem is similar to **bin-packing/cutting-stock** algorithm.
+
+# Graphs
+
+## BFS
+* Returns the shortest path
+* Does not consider path weight
+
+## DFS
+* Returns a path
+* Does not guarantee shortest path
+* Does not consider path weight
