@@ -15,6 +15,8 @@ Self-balancing tree based on a **balancing factor (BF)**
 
 ## Dijkstra’s Algorithm
 
+Finds the minimum-weight path between a pair of vertices in a weighted directed graph. Uses a priority-queue in place of regular queue in a BFS.
+
 ### Applications
 
 * Dining philosophers problem: resource contention, deadlock, semaphores
