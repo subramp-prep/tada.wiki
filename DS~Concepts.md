@@ -101,4 +101,5 @@ The minimum spanning tree of a graph is unique if all m edge weights in the grap
 There are two important variants of a minimum spanning tree that are not solvable with these techniques.
 
 * **Steiner Tree** – Suppose we want to wire a bunch of houses together, but have the freedom to add extra intermediate vertices to serve as a shared junction. This problem is known as a minimum Steiner tree, and is discussed in the catalog in Section 16.10.
-Low-degree Spanning Tree – Alternately, what if we want to find the mini- mum spanning tree where the highest degree node in the tree is small? The lowest max-degree tree possible would be a simple path, and have n − 2 nodes of degree 2 with two endpoints of degree 1. A path that visits each vertex once is called a Hamiltonian path, and is discussed in the catalog in Section 16.5.
+
+* **Low-degree Spanning Tree** – Alternately, what if we want to find the mini- mum spanning tree where the highest degree node in the tree is small? The lowest max-degree tree possible would be a simple path, and have n − 2 nodes of degree 2 with two endpoints of degree 1. A path that visits each vertex once is called a Hamiltonian path, and is discussed in the catalog in Section 16.5.
