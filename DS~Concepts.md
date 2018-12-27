@@ -50,3 +50,22 @@ Problem is similar to **bin-packing/cutting-stock** algorithm.
 * Does not consider path weight
 
 **Note:** Adjacency lists are the right data structure for most applications of graphs.
+
+# Weighted Graph 
+
+## Minimum spanning Trees (MST)
+
+A spanning tree of a graph G = (V,E) is a subset of edges from E forming a tree connecting all vertices of V . For edge-weighted graphs, we are particularly interested in the minimum spanning tree—the spanning tree whose sum of edge weights is as small as possible. Minimum spanning trees are the answer whenever we need to connect a set of points (representing cities, homes, junctions, or other locations) by the smallest amount of roadway, wire, or pipe. A minimum spanning tree minimizes the total length over all possible spanning trees. 
+
+2 algorithms help to find a MST
+
+### Prim's algorithm
+
+`
+Prim-MST(G)
+Select an arbitrary vertex s to start the tree from. 
+While (there are still nontree vertices)
+ Select the edge of minimum weight between a tree and nontree vertex 
+ Add the selected edge and vertex to the tree Tprim.
+`
+### Kruskal's algorithm
