@@ -48,3 +48,5 @@ Problem is similar to **bin-packing/cutting-stock** algorithm.
 * Returns a path
 * Does not guarantee shortest path
 * Does not consider path weight
+
+**Note:** Adjacency lists are the right data structure for most applications of graphs.
