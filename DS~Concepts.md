@@ -69,3 +69,19 @@ While (there are still nontree vertices)
  Add the selected edge and vertex to the tree Tprim.
 ```
 ### Kruskal's algorithm
+
+Kruskal’s algorithm is an alternate approach to finding minimum spanning trees that proves more efficient on sparse graphs. Like Prim’s, Kruskal’s algorithm is greedy. 
+
+Unlike Prim’s, it does not start with a particular vertex.
+
+Kruskal’s algorithm builds up connected components of vertices, culminating in the minimum spanning tree. Initially, each vertex forms its own separate component in the tree-to-be. The algorithm repeatedly considers the lightest remaining edge and tests whether its two endpoints lie within the same connected component. If so, this edge will be discarded, because adding it would create a cycle in the tree- to-be. If the endpoints are in different components, we insert the edge and merge the two components into one. Since each connected component is always a tree, we need never explicitly test for cycles.
+
+```
+Kruskal-MST(G)
+Put the edges in a priority queue ordered by weight. count = 0
+while (count < n − 1) do
+get next edge (v,w)
+if (component (v) ̸= component(w))
+add to Tkruskal
+merge component(v) and component(w)
+```
