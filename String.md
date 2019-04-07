@@ -1,6 +1,6 @@
 ## String hashing
 
-`
+``` python
 
 def stringHash(s):
 
@@ -15,4 +15,4 @@ def stringHash(s):
 
     return hash_value
 
-`
+```
