@@ -1,7 +1,8 @@
-# String hashing
+## String hashing
 
-``
+`
 def stringHash(s):
+
     p = 31
     m = 1e9+9
     hash_value=0
@@ -13,4 +14,4 @@ def stringHash(s):
 
     return hash_value
 
-``
+`
