@@ -1,6 +1,7 @@
 ## String hashing
 
 `
+
 def stringHash(s):
 
     p = 31
