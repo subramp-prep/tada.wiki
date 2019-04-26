@@ -1,6 +1,4 @@
-# Top 10 Algorithms to Know to Become a Data Scientist
-
-Interested in becoming a data scientist?
+## Interested in becoming a data scientist?
 
 These are the 10 most important machine learning algorithms that you need to master to break into the field:
 
